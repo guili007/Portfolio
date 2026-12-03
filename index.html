@@ -4,2963 +4,354 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GUILI MONGHIRO — Creative Dev</title>
+  <title>Guili Monghiro — Creative Developer · Kinshasa</title>
+  <meta name="description"
+    content="Guili Monghiro — creative full-stack developer and founder of Kinetix, based in Kinshasa. EduFirst, EventStores, SYNÉCLÉSIA, Pellicula and more.">
+  <meta property="og:title" content="Guili Monghiro — Creative Developer">
+  <meta property="og:description" content="Premium web products built in Kinshasa, shipped worldwide.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://monghiro.vercel.app">
+  <meta property="og:image" content="https://monghiro.vercel.app/assets/img/projects/edufirst.webp">
+  <meta name="theme-color" content="#060606">
+
+  <!-- Theme bootstrap: runs before paint so there is no flash of the wrong theme -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('gm-theme');
+        var theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap"
     rel="stylesheet">
-  <style>
-    :root {
-      --purple: #a259ff;
-      --purple-dim: rgba(162, 89, 255, 0.12);
-      --purple-glow: rgba(162, 89, 255, 0.35);
-      --white: #f5f3ee;
-      --bg: #060606;
-      --bg2: #0e0e0e;
-      --zinc: #2e2e2e;
-      --zinc-light: #777;
-    }
-
-    *,
-    *::before,
-    *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Syne', sans-serif;
-      background: var(--bg);
-      color: var(--white);
-      cursor: none;
-      overflow-x: hidden;
-      -webkit-tap-highlight-color: transparent;
-      -webkit-text-size-adjust: 100%;
-    }
-
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-      background-size: 180px 180px;
-      mix-blend-mode: overlay;
-      opacity: 0.45;
-    }
-
-    /* CURSOR */
-    #cur-dot {
-      position: fixed;
-      width: 5px;
-      height: 5px;
-      background: var(--purple);
-      border-radius: 50%;
-      top: 0;
-      left: 0;
-      z-index: 9999;
-      pointer-events: none;
-    }
-
-    #cur-ring {
-      position: fixed;
-      width: 34px;
-      height: 34px;
-      border: 1.5px solid rgba(162, 89, 255, 0.5);
-      border-radius: 50%;
-      top: 0;
-      left: 0;
-      z-index: 9998;
-      pointer-events: none;
-      transition: width .3s, height .3s, border-color .3s, background .3s;
-    }
-
-    body.mag #cur-ring {
-      width: 70px;
-      height: 70px;
-      border-color: transparent;
-      background: rgba(162, 89, 255, 0.07);
-    }
-
-    #cur-trail {
-      position: fixed;
-      top: 0;
-      left: 0;
-      z-index: 9997;
-      pointer-events: none;
-    }
-
-    /* GRID */
-    .grid-bg {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-    }
-
-    .grid-bg span {
-      border-right: 1px solid rgba(255, 255, 255, 0.022);
-      height: 100%;
-    }
-
-    .grid-bg span:first-child {
-      border-left: 1px solid rgba(255, 255, 255, 0.022);
-    }
-
-    /* LOADER — DOUBLE DOOR */
-    #loader {
-      position: fixed;
-      inset: 0;
-      z-index: 10000;
-      pointer-events: all;
-      display: flex;
-    }
-
-    .door {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 50%;
-      background: #000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      transition: none;
-      will-change: transform;
-    }
-
-    .door-left {
-      left: 0;
-      border-right: 1px solid rgba(162, 89, 255, 0.15);
-    }
-
-    .door-right {
-      right: 0;
-      border-left: 1px solid rgba(162, 89, 255, 0.15);
-    }
-
-    /* noise on doors */
-    .door::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
-      background-size: 180px;
-      mix-blend-mode: overlay;
-      opacity: 0.5;
-    }
-
-    /* vertical scan line on each door */
-    .door::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 1px;
-      background: linear-gradient(to bottom, transparent, var(--purple), transparent);
-      animation: door-scan 2.5s ease-in-out infinite;
-      opacity: 0.4;
-    }
-
-    .door-left::after {
-      right: 0;
-      animation-delay: 0s;
-    }
-
-    .door-right::after {
-      left: 0;
-      animation-delay: 0s;
-    }
-
-    @keyframes door-scan {
-      0% {
-        transform: translateY(-100%);
-        opacity: 0;
-      }
-
-      20% {
-        opacity: 0.5;
-      }
-
-      80% {
-        opacity: 0.5;
-      }
-
-      100% {
-        transform: translateY(100%);
-        opacity: 0;
-      }
-    }
-
-    /* center content on both doors */
-    #loader-center {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2rem;
-      z-index: 10001;
-      pointer-events: none;
-      white-space: nowrap;
-    }
-
-    #loader-name {
-      font-size: clamp(1.8rem, 5vw, 4.5rem);
-      font-weight: 800;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      overflow: hidden;
-      height: 1.2em;
-    }
-
-    #loader-name-inner {
-      display: block;
-      transform: translateY(110%);
-      transition: transform 0s;
-    }
-
-    #loader-name-inner em {
-      color: var(--purple);
-      font-style: italic;
-    }
-
-    #loader-progress-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.8rem;
-    }
-
-    #loader-num {
-      font-family: 'DM Mono', monospace;
-      font-size: clamp(2.5rem, 8vw, 7rem);
-      font-weight: 300;
-      letter-spacing: -0.06em;
-      line-height: 1;
-      color: var(--white);
-    }
-
-    #loader-line {
-      width: min(280px, 50vw);
-      height: 1px;
-      background: rgba(162, 89, 255, 0.2);
-      position: relative;
-      overflow: hidden;
-    }
-
-    #loader-fill {
-      position: absolute;
-      left: -100%;
-      top: 0;
-      width: 100%;
-      height: 100%;
-      background: var(--purple);
-      box-shadow: 0 0 12px var(--purple);
-    }
-
-    #loader-label {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.58rem;
-      letter-spacing: 0.28em;
-      color: var(--zinc-light);
-      text-transform: uppercase;
-    }
-
-    /* decorative corner marks */
-    .door-corner {
-      position: absolute;
-      width: 16px;
-      height: 16px;
-      border-color: rgba(162, 89, 255, 0.3);
-      border-style: solid;
-    }
-
-    .door-left .door-corner {
-      border-width: 0;
-    }
-
-    .door-left .dc-tl {
-      top: 2rem;
-      left: 2rem;
-      border-top-width: 1px;
-      border-left-width: 1px;
-    }
-
-    .door-left .dc-bl {
-      bottom: 2rem;
-      left: 2rem;
-      border-bottom-width: 1px;
-      border-left-width: 1px;
-    }
-
-    .door-right .dc-tr {
-      top: 2rem;
-      right: 2rem;
-      border-top-width: 1px;
-      border-right-width: 1px;
-    }
-
-    .door-right .dc-br {
-      bottom: 2rem;
-      right: 2rem;
-      border-bottom-width: 1px;
-      border-right-width: 1px;
-    }
-
-    /* big bg watermark inside each door */
-    .door-wm {
-      position: absolute;
-      font-size: 28vw;
-      font-weight: 800;
-      color: rgba(255, 255, 255, 0.018);
-      letter-spacing: -0.05em;
-      white-space: nowrap;
-      user-select: none;
-      pointer-events: none;
-      line-height: 1;
-    }
-
-    .door-left .door-wm {
-      left: -5vw;
-    }
-
-    .door-right .door-wm {
-      right: -5vw;
-    }
-
-    /* NAV */
-    nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 200;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: clamp(1rem, 2.5vw, 2rem) clamp(1.2rem, 4vw, 3rem);
-    }
-
-    .nav-logo {
-      font-weight: 800;
-      font-size: 1rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2.5rem;
-    }
-
-    .nav-links a {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--zinc-light);
-      text-decoration: none;
-      transition: color .3s;
-    }
-
-    .nav-links a:hover {
-      color: var(--white);
-    }
-
-    .nav-status {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.15em;
-      color: var(--zinc-light);
-      text-transform: uppercase;
-    }
-
-    .nav-status-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #22c55e;
-      animation: blink 2s ease-in-out infinite;
-    }
-
-    @keyframes blink {
-
-      0%,
-      100% {
-        opacity: 1;
-      }
-
-      50% {
-        opacity: 0.3;
-      }
-    }
-
-    /* HAMBURGER */
-    #nav-burger {
-      display: none;
-      flex-direction: column;
-      justify-content: center;
-      gap: 5px;
-      width: 36px;
-      height: 36px;
-      cursor: pointer;
-      z-index: 201;
-      padding: 2px;
-      background: none;
-      border: none;
-    }
-
-    #nav-burger span {
-      display: block;
-      width: 100%;
-      height: 1.5px;
-      background: var(--white);
-      transition: transform .35s ease, opacity .25s ease;
-      transform-origin: center;
-    }
-
-    #nav-burger.open span:nth-child(1) {
-      transform: translateY(6.5px) rotate(45deg);
-    }
-
-    #nav-burger.open span:nth-child(2) {
-      opacity: 0;
-      transform: scaleX(0);
-    }
-
-    #nav-burger.open span:nth-child(3) {
-      transform: translateY(-6.5px) rotate(-45deg);
-    }
-
-    /* MOBILE MENU OVERLAY */
-    #mobile-nav {
-      position: fixed;
-      inset: 0;
-      background: rgba(6, 6, 6, 0.98);
-      z-index: 199;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2.5rem;
-      transform: translateX(100%);
-      transition: transform .5s cubic-bezier(.23, 1, .32, 1);
-      backdrop-filter: blur(20px);
-    }
-
-    #mobile-nav.open {
-      transform: translateX(0);
-    }
-
-    #mobile-nav a {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(1.8rem, 8vw, 3rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      text-transform: uppercase;
-      color: var(--white);
-      text-decoration: none;
-      transition: color .3s;
-      opacity: 0;
-      transform: translateX(30px);
-      transition: opacity .4s ease, transform .4s ease, color .3s;
-    }
-
-    #mobile-nav.open a {
-      opacity: 1;
-      transform: translateX(0);
-    }
-
-    #mobile-nav.open a:nth-child(1) {
-      transition-delay: .05s;
-    }
-
-    #mobile-nav.open a:nth-child(2) {
-      transition-delay: .1s;
-    }
-
-    #mobile-nav.open a:nth-child(3) {
-      transition-delay: .15s;
-    }
-
-    #mobile-nav.open a:nth-child(4) {
-      transition-delay: .2s;
-    }
-
-    #mobile-nav.open a:nth-child(5) {
-      transition-delay: .25s;
-    }
-
-    #mobile-nav a:hover {
-      color: var(--purple);
-    }
-
-    #mobile-nav-foot {
-      position: absolute;
-      bottom: 2.5rem;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.2em;
-      color: var(--zinc-light);
-      text-transform: uppercase;
-      text-align: center;
-    }
-
-    /* HERO */
-    #hero {
-      position: relative;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 0 clamp(1.2rem, 5vw, 3rem) clamp(4rem, 8vh, 7rem);
-      overflow: hidden;
-    }
-
-    /* GLOBE CONTAINER */
-    #globe-wrap {
-      position: absolute;
-      right: max(-8vw, -3rem);
-      top: 50%;
-      transform: translateY(-50%);
-      width: min(55vw, 620px);
-      height: min(55vw, 620px);
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    #globe-canvas {
-      width: 100%;
-      height: 100%;
-    }
-
-    .globe-ring {
-      position: absolute;
-      inset: -12%;
-      border-radius: 50%;
-      border: 1px solid rgba(162, 89, 255, 0.12);
-      animation: globe-ring-spin 20s linear infinite;
-    }
-
-    .globe-ring:nth-child(2) {
-      inset: -22%;
-      border-color: rgba(162, 89, 255, 0.07);
-      animation-duration: 35s;
-      animation-direction: reverse;
-    }
-
-    .globe-ring::before {
-      content: '';
-      position: absolute;
-      width: 8px;
-      height: 8px;
-      background: var(--purple);
-      border-radius: 50%;
-      top: 50%;
-      left: -4px;
-      transform: translateY(-50%);
-      box-shadow: 0 0 10px var(--purple);
-    }
-
-    @keyframes globe-ring-spin {
-      from {
-        transform: rotate(0deg);
-      }
-
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    /* HERO CONTENT */
-    .hero-eyebrow {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.22em;
-      color: var(--purple);
-      text-transform: uppercase;
-      margin-bottom: 1.8rem;
-      opacity: 0;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero-eyebrow::before {
-      content: '';
-      display: block;
-      width: 36px;
-      height: 1px;
-      background: var(--purple);
-    }
-
-    .hero-title {
-      font-size: clamp(3.5rem, 11vw, 12rem);
-      font-weight: 800;
-      line-height: 0.87;
-      letter-spacing: -0.04em;
-      text-transform: uppercase;
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero-title .line {
-      overflow: hidden;
-      display: block;
-    }
-
-    .hero-title .line span {
-      display: block;
-      transform: translateY(110%);
-    }
-
-    .hero-title .accent {
-      color: var(--purple);
-      font-style: italic;
-    }
-
-    .hero-bottom {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      margin-top: clamp(1.5rem, 3vw, 3rem);
-      gap: 1.5rem;
-    }
-
-    .hero-sub {
-      max-width: min(380px, 100%);
-      font-size: clamp(0.85rem, 1.8vw, 0.95rem);
-      color: var(--zinc-light);
-      line-height: 1.75;
-      opacity: 0;
-    }
-
-    .hero-cta {
-      opacity: 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.8rem;
-      align-items: center;
-    }
-
-    .btn-primary {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      background: var(--purple);
-      color: #fff;
-      padding: 1rem 2rem;
-      border: none;
-      cursor: pointer;
-      transition: transform .3s, box-shadow .3s;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 40px rgba(162, 89, 255, 0.35);
-    }
-
-    .btn-outline {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      background: transparent;
-      color: var(--white);
-      padding: 1rem 2rem;
-      border: 1px solid var(--zinc);
-      cursor: pointer;
-      transition: border-color .3s, color .3s;
-    }
-
-    .btn-outline:hover {
-      border-color: var(--purple);
-      color: var(--purple);
-    }
-
-    .hero-scroll {
-      position: absolute;
-      bottom: 2.5rem;
-      left: 3rem;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.2em;
-      color: var(--zinc);
-      text-transform: uppercase;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      opacity: 0;
-    }
-
-    .hero-scroll::before {
-      content: '';
-      width: 60px;
-      height: 1px;
-      background: linear-gradient(to right, transparent, var(--zinc));
-    }
-
-    /* FLOATING WORDS BANDS */
-    .float-band {
-      overflow: hidden;
-      padding: 0.9rem 0;
-      border-top: 1px solid var(--zinc);
-      border-bottom: 1px solid var(--zinc);
-      background: var(--bg2);
-      position: relative;
-      z-index: 1;
-    }
-
-    .float-band+.float-band {
-      border-top: none;
-    }
-
-    .float-track {
-      display: flex;
-      gap: 0;
-      white-space: nowrap;
-      width: max-content;
-    }
-
-    .float-track.left {
-      animation: drift-left 18s linear infinite;
-    }
-
-    .float-track.right {
-      animation: drift-right 22s linear infinite;
-    }
-
-    .float-word {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.68rem;
-      letter-spacing: 0.18em;
-      color: var(--zinc-light);
-      text-transform: uppercase;
-      padding: 0 2.5rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 1.5rem;
-    }
-
-    .float-word.accent-w {
-      color: var(--purple);
-    }
-
-    .float-word::after {
-      content: '✦';
-      font-size: 0.5rem;
-      color: var(--zinc);
-    }
-
-    .float-word.accent-w::after {
-      color: var(--purple);
-    }
-
-    @keyframes drift-left {
-      from {
-        transform: translateX(0);
-      }
-
-      to {
-        transform: translateX(-50%);
-      }
-    }
-
-    @keyframes drift-right {
-      from {
-        transform: translateX(-50%);
-      }
-
-      to {
-        transform: translateX(0);
-      }
-    }
-
-    /* ABOUT */
-    #about {
-      padding: clamp(4rem, 10vw, 11rem) clamp(1.2rem, 5vw, 3rem);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
-      gap: clamp(2rem, 5vw, 6rem);
-      align-items: center;
-      position: relative;
-      z-index: 1;
-    }
-
-    .about-text h2 {
-      font-size: clamp(2rem, 3.5vw, 3.2rem);
-      font-weight: 700;
-      line-height: 1.1;
-      margin-bottom: 2rem;
-    }
-
-    .about-text p {
-      color: var(--zinc-light);
-      line-height: 1.85;
-      font-size: 1rem;
-    }
-
-    .about-meta {
-      margin-top: 2.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-
-    .meta-row {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--zinc-light);
-      padding: 0.9rem 0;
-      border-bottom: 1px solid var(--zinc);
-    }
-
-    .meta-row span.dot {
-      color: var(--purple);
-      font-size: 0.6rem;
-    }
-
-    .about-right {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    .stat-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 1rem;
-    }
-
-    .stat-box {
-      border: 1px solid var(--zinc);
-      padding: clamp(1.2rem, 2.5vw, 2rem);
-      position: relative;
-      overflow: hidden;
-      transition: border-color .4s;
-      cursor: default;
-    }
-
-    .stat-box::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: var(--purple-dim);
-      transform: translateY(100%);
-      transition: transform .5s cubic-bezier(.23, 1, .32, 1);
-    }
-
-    .stat-box:hover {
-      border-color: var(--purple);
-    }
-
-    .stat-box:hover::after {
-      transform: translateY(0);
-    }
-
-    .stat-box h3 {
-      font-size: 2.8rem;
-      font-weight: 800;
-      position: relative;
-      z-index: 1;
-    }
-
-    .stat-box h3 em {
-      color: var(--purple);
-      font-style: normal;
-    }
-
-    .stat-box p {
-      font-size: 0.72rem;
-      color: var(--zinc-light);
-      margin-top: 0.3rem;
-      position: relative;
-      z-index: 1;
-      font-family: 'DM Mono', monospace;
-      letter-spacing: 0.08em;
-    }
-
-    .skills-box {
-      border: 1px solid var(--zinc);
-      padding: clamp(1rem, 3vw, 2rem);
-    }
-
-    .skills-title {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.2em;
-      color: var(--zinc-light);
-      margin-bottom: 1.2rem;
-      text-transform: uppercase;
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .chip {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.68rem;
-      letter-spacing: 0.08em;
-      border: 1px solid var(--zinc);
-      padding: 0.35rem 0.9rem;
-      color: var(--zinc-light);
-      transition: border-color .3s, color .3s;
-      cursor: default;
-    }
-
-    .chip:hover {
-      border-color: var(--purple);
-      color: var(--purple);
-    }
-
-    /* SERVICES */
-    #services {
-      padding: clamp(4rem, 10vw, 10rem) clamp(1.2rem, 5vw, 3rem);
-      position: relative;
-      z-index: 1;
-    }
-
-    .services-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 1rem;
-      margin-bottom: clamp(2.5rem, 5vw, 5rem);
-      padding-bottom: 2rem;
-      border-bottom: 1px solid var(--zinc);
-    }
-
-    .services-header h2 {
-      font-size: clamp(2.5rem, 5vw, 5rem);
-      font-weight: 800;
-      line-height: 0.9;
-      text-transform: uppercase;
-      letter-spacing: -0.03em;
-    }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-      gap: 1.5px;
-      background: var(--zinc);
-    }
-
-    .service-card {
-      background: var(--bg);
-      padding: 2.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-      transition: background .4s;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .service-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: var(--purple);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform .5s cubic-bezier(.23, 1, .32, 1);
-    }
-
-    .service-card:hover {
-      background: var(--bg2);
-    }
-
-    .service-card:hover::before {
-      transform: scaleX(1);
-    }
-
-    .svc-num {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.62rem;
-      letter-spacing: 0.2em;
-      color: var(--purple);
-    }
-
-    .svc-icon {
-      width: 48px;
-      height: 48px;
-      border: 1px solid var(--zinc);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.4rem;
-      transition: border-color .3s;
-    }
-
-    .service-card:hover .svc-icon {
-      border-color: var(--purple);
-    }
-
-    .svc-title {
-      font-size: 1.3rem;
-      font-weight: 700;
-      line-height: 1.2;
-    }
-
-    .svc-desc {
-      font-size: 0.88rem;
-      color: var(--zinc-light);
-      line-height: 1.7;
-    }
-
-    .svc-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-top: auto;
-    }
-
-    .svc-tag {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.58rem;
-      letter-spacing: 0.08em;
-      color: var(--zinc-light);
-      border: 1px solid var(--zinc);
-      padding: 0.25rem 0.6rem;
-    }
-
-    /* EDUFIRST */
-    #edufirst {
-      margin: 0 clamp(1.2rem, 5vw, 3rem);
-      border: 1px solid var(--zinc);
-      padding: clamp(2rem, 5vw, 5rem);
-      position: relative;
-      overflow: hidden;
-      z-index: 1;
-    }
-
-    #edufirst::before {
-      content: '';
-      position: absolute;
-      top: -100px;
-      right: -100px;
-      width: 450px;
-      height: 450px;
-      background: radial-gradient(circle, rgba(162, 89, 255, 0.13) 0%, transparent 65%);
-      pointer-events: none;
-    }
-
-    #edufirst::after {
-      content: 'IN PROGRESS';
-      position: absolute;
-      bottom: 2.5rem;
-      right: 3rem;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.25em;
-      color: var(--purple);
-      opacity: 0.5;
-    }
-
-    .callout-eyebrow {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.62rem;
-      letter-spacing: 0.22em;
-      color: var(--purple);
-      text-transform: uppercase;
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .callout-eyebrow::before {
-      content: '';
-      width: 20px;
-      height: 1px;
-      background: var(--purple);
-    }
-
-    #edufirst h2 {
-      font-size: clamp(1.8rem, 3.5vw, 3.2rem);
-      font-weight: 800;
-      max-width: 720px;
-      line-height: 1.1;
-      margin-bottom: 3rem;
-    }
-
-    #edufirst h2 em {
-      color: var(--purple);
-      font-style: italic;
-    }
-
-    .callout-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-    }
-
-    .callout-chip {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.08em;
-      background: rgba(162, 89, 255, 0.08);
-      border: 1px solid rgba(162, 89, 255, 0.25);
-      color: var(--purple);
-      padding: 0.4rem 1rem;
-      transition: background .3s;
-    }
-
-    .callout-chip:hover {
-      background: rgba(162, 89, 255, 0.18);
-    }
-
-    /* PROJETS */
-    #projets {
-      padding: clamp(4rem, 10vw, 10rem) clamp(1.2rem, 5vw, 3rem);
-      position: relative;
-      z-index: 1;
-    }
-
-    .projets-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 1rem;
-      margin-bottom: clamp(2.5rem, 5vw, 5rem);
-      padding-bottom: 2rem;
-      border-bottom: 1px solid var(--zinc);
-    }
-
-    .projets-header h2 {
-      font-size: clamp(2.5rem, 5vw, 5rem);
-      font-weight: 800;
-      line-height: 0.9;
-      text-transform: uppercase;
-      letter-spacing: -0.03em;
-    }
-
-    .projets-header .count {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--zinc-light);
-      letter-spacing: 0.1em;
-    }
-
-    .projet-row {
-      display: grid;
-      grid-template-columns: clamp(1.8rem, 4vw, 3.5rem) 1fr auto auto;
-      gap: clamp(0.8rem, 2vw, 2rem);
-      align-items: center;
-      padding: clamp(1rem, 2.5vw, 2rem) 0;
-      border-bottom: 1px solid var(--zinc);
-      cursor: pointer;
-      position: relative;
-      overflow: hidden;
-      transition: padding-left .4s cubic-bezier(.23, 1, .32, 1);
-    }
-
-    .projet-row::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 0;
-      background: var(--purple-dim);
-      transition: width .5s cubic-bezier(.23, 1, .32, 1);
-    }
-
-    .projet-row:hover {
-      padding-left: 1.5rem;
-    }
-
-    .projet-row:hover::before {
-      width: 100%;
-    }
-
-    .projet-num {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.68rem;
-      color: var(--zinc);
-      letter-spacing: 0.1em;
-      position: relative;
-      z-index: 1;
-    }
-
-    .projet-name {
-      font-size: clamp(1rem, 3.5vw, 2rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      position: relative;
-      z-index: 1;
-      transition: color .3s;
-    }
-
-    .projet-row:hover .projet-name {
-      color: var(--purple);
-    }
-
-    .projet-tags {
-      display: flex;
-      gap: 0.5rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    .projet-tag {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.08em;
-      color: var(--zinc-light);
-      border: 1px solid var(--zinc);
-      padding: 0.28rem 0.7rem;
-    }
-
-    .proj-arrow {
-      width: 2.4rem;
-      height: 2.4rem;
-      border: 1px solid var(--zinc);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.9rem;
-      transition: transform .4s, background .3s, border-color .3s;
-      position: relative;
-      z-index: 1;
-    }
-
-    .projet-row:hover .proj-arrow {
-      transform: rotate(45deg);
-      background: var(--purple);
-      border-color: var(--purple);
-    }
-
-    .projet-expand {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height .7s cubic-bezier(.23, 1, .32, 1);
-      background: var(--bg2);
-      border-bottom: 1px solid var(--zinc);
-    }
-
-    .projet-expand.open {
-      max-height: 380px;
-    }
-
-    .proj-exp-inner {
-      padding: clamp(1.5rem, 3vw, 3rem) clamp(1.5rem, 5vw, 5rem);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-      gap: clamp(1.5rem, 4vw, 4rem);
-    }
-
-    .proj-exp-inner h4 {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.18em;
-      color: var(--zinc-light);
-      margin-bottom: 1rem;
-      text-transform: uppercase;
-    }
-
-    .proj-exp-inner p {
-      color: var(--zinc-light);
-      font-size: 0.92rem;
-      line-height: 1.75;
-    }
-
-    /* CONTACT */
-    #contact {
-      padding: clamp(5rem, 12vw, 14rem) clamp(1.2rem, 5vw, 3rem);
-      position: relative;
-      z-index: 1;
-      overflow: hidden;
-    }
-
-    #contact::before {
-      content: '';
-      position: absolute;
-      bottom: -200px;
-      left: -200px;
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(162, 89, 255, 0.08) 0%, transparent 65%);
-      pointer-events: none;
-    }
-
-    .contact-big {
-      font-size: clamp(5rem, 14vw, 16rem);
-      font-weight: 800;
-      line-height: 0.83;
-      letter-spacing: -0.05em;
-      text-transform: uppercase;
-      position: relative;
-      z-index: 1;
-    }
-
-    .contact-big a {
-      text-decoration: none;
-      color: inherit;
-      display: inline-block;
-      position: relative;
-    }
-
-    .contact-big a::after {
-      content: '';
-      position: absolute;
-      bottom: 0.05em;
-      left: 0;
-      right: 0;
-      height: 0.06em;
-      background: var(--purple);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform .6s cubic-bezier(.23, 1, .32, 1);
-    }
-
-    .contact-big a:hover::after {
-      transform: scaleX(1);
-    }
-
-    .contact-info {
-      margin-top: clamp(2.5rem, 5vw, 5rem);
-      display: flex;
-      flex-wrap: wrap;
-      gap: clamp(2rem, 5vw, 6rem);
-      position: relative;
-      z-index: 1;
-    }
-
-    .ci-item {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-
-    .ci-label {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.62rem;
-      letter-spacing: 0.18em;
-      color: var(--zinc);
-      text-transform: uppercase;
-    }
-
-    .ci-item a {
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: var(--white);
-      text-decoration: none;
-      transition: color .3s;
-    }
-
-    .ci-item a:hover {
-      color: var(--purple);
-    }
-
-    footer {
-      padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.2rem, 4vw, 3rem);
-      border-top: 1px solid var(--zinc);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.8rem;
-      font-family: 'DM Mono', monospace;
-      font-size: clamp(0.52rem, 1.2vw, 0.62rem);
-      letter-spacing: 0.1em;
-      color: var(--zinc-light);
-      text-transform: uppercase;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* SECTION HELPERS */
-    .section-label {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.62rem;
-      letter-spacing: 0.22em;
-      color: var(--purple);
-      text-transform: uppercase;
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      margin-bottom: 4rem;
-    }
-
-    .section-label::before {
-      content: '';
-      width: 24px;
-      height: 1px;
-      background: var(--purple);
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(38px);
-      transition: opacity .9s ease, transform .9s cubic-bezier(.16, 1, .3, 1);
-    }
-
-    .reveal.in {
-      opacity: 1;
-      transform: none;
-    }
-
-    .reveal-l {
-      opacity: 0;
-      transform: translateX(-50px);
-      transition: opacity .9s ease, transform .9s cubic-bezier(.16, 1, .3, 1);
-    }
-
-    .reveal-l.in {
-      opacity: 1;
-      transform: none;
-    }
-
-    .reveal-r {
-      opacity: 0;
-      transform: translateX(50px);
-      transition: opacity .9s ease, transform .9s cubic-bezier(.16, 1, .3, 1);
-    }
-
-    .reveal-r.in {
-      opacity: 1;
-      transform: none;
-    }
-
-    /* ===== KINETIX AGENCY SECTION ===== */
-    #kinetix-section {
-      padding: clamp(4rem, 10vw, 10rem) clamp(1.2rem, 5vw, 3rem);
-      position: relative;
-      z-index: 1;
-    }
-
-    .kinetix-inner {
-      border: 1px solid var(--zinc);
-      padding: clamp(1.5rem, 5vw, 5rem);
-      position: relative;
-      overflow: hidden;
-      background: var(--bg2);
-    }
-
-    .kinetix-inner::before {
-      content: '';
-      position: absolute;
-      top: -120px;
-      left: -120px;
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 65%);
-      pointer-events: none;
-    }
-
-    .kinetix-inner::after {
-      content: 'AGENCE';
-      position: absolute;
-      bottom: -2rem;
-      right: 2rem;
-      font-size: 10rem;
-      font-weight: 800;
-      color: rgba(255, 255, 255, 0.02);
-      letter-spacing: -0.05em;
-      pointer-events: none;
-      white-space: nowrap;
-    }
-
-    .kinetix-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: clamp(2rem, 4vw, 4rem);
-      gap: clamp(1rem, 3vw, 3rem);
-      flex-wrap: wrap;
-    }
-
-    .kinetix-logo-text .k-tag {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.22em;
-      color: #3B82F6;
-      text-transform: uppercase;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      margin-bottom: 0.8rem;
-    }
-
-    .kinetix-logo-text .k-tag::before {
-      content: '';
-      width: 16px;
-      height: 1px;
-      background: #3B82F6;
-    }
-
-    .kinetix-logo-text h2 {
-      font-size: clamp(2.5rem, 5vw, 5rem);
-      font-weight: 800;
-      line-height: 0.88;
-      letter-spacing: -0.04em;
-      text-transform: uppercase;
-    }
-
-    .kinetix-logo-text h2 span {
-      color: #3B82F6;
-    }
-
-    .kinetix-role {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--zinc-light);
-      letter-spacing: 0.1em;
-      padding: 0.6rem 1.2rem;
-      border: 1px solid var(--zinc);
-      white-space: nowrap;
-      align-self: flex-start;
-      margin-top: 0.5rem;
-    }
-
-    .kinetix-desc {
-      max-width: 580px;
-      font-size: 1rem;
-      color: var(--zinc-light);
-      line-height: 1.8;
-      margin-bottom: 3.5rem;
-    }
-
-    .kinetix-stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 1px;
-      background: var(--zinc);
-      margin-bottom: clamp(2rem, 4vw, 3.5rem);
-    }
-
-    .k-stat {
-      background: var(--bg2);
-      padding: 1.8rem 1.5rem;
-      transition: background .3s;
-    }
-
-    .k-stat:hover {
-      background: #111;
-    }
-
-    .k-stat h4 {
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--white);
-      line-height: 1;
-    }
-
-    .k-stat h4 span {
-      color: #3B82F6;
-    }
-
-    .k-stat p {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.62rem;
-      letter-spacing: 0.1em;
-      color: var(--zinc-light);
-      margin-top: 0.4rem;
-      text-transform: uppercase;
-    }
-
-    .k-clients-label {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.2em;
-      color: var(--zinc-light);
-      text-transform: uppercase;
-      margin-bottom: 1.2rem;
-    }
-
-    .k-clients-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-bottom: 3.5rem;
-    }
-
-    .k-client {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.12em;
-      color: var(--zinc-light);
-      border: 1px solid var(--zinc);
-      padding: 0.4rem 1.2rem;
-      text-transform: uppercase;
-      transition: border-color .3s, color .3s;
-    }
-
-    .k-client:hover {
-      border-color: #3B82F6;
-      color: #3B82F6;
-    }
-
-    .kinetix-team {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
-      gap: 1rem;
-      margin-bottom: clamp(1.5rem, 3vw, 3rem);
-    }
-
-    .k-member {
-      border: 1px solid var(--zinc);
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-      transition: border-color .3s;
-    }
-
-    .k-member:hover {
-      border-color: #3B82F6;
-    }
-
-    .k-member-name {
-      font-size: 0.95rem;
-      font-weight: 700;
-    }
-
-    .k-member-role {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.1em;
-      color: #3B82F6;
-      text-transform: uppercase;
-    }
-
-    .k-member-tag {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.58rem;
-      color: var(--zinc-light);
-      margin-top: 0.2rem;
-    }
-
-    .kinetix-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.8rem;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #3B82F6;
-      text-decoration: none;
-      border-bottom: 1px solid rgba(59, 130, 246, 0.3);
-      padding-bottom: 0.3rem;
-      transition: border-color .3s;
-    }
-
-    .kinetix-link:hover {
-      border-color: #3B82F6;
-    }
-
-    .kinetix-link::after {
-      content: ' ↗';
-    }
-
-    /* old 900px block removed — handled in unified blocks below */
-
-    /* SCROLL PROGRESS */
-    #scroll-prog {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 2px;
-      background: var(--purple);
-      z-index: 300;
-      width: 0%;
-      transition: width .1s;
-    }
-
-    /* ===== 6 LIVE-DEMO FEATURE CARDS ===== */
-    #features {
-      padding: clamp(4rem, 10vw, 10rem) clamp(1.2rem, 5vw, 3rem);
-      position: relative;
-      z-index: 1;
-    }
-
-    .feat-header {
-      margin-bottom: 5rem;
-      padding-bottom: 2rem;
-      border-bottom: 1px solid var(--zinc);
-    }
-
-    .feat-header h2 {
-      font-size: clamp(2.5rem, 5vw, 5rem);
-      font-weight: 800;
-      line-height: 0.9;
-      text-transform: uppercase;
-      letter-spacing: -0.03em;
-    }
-
-    .feat-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-      gap: 1px;
-      background: var(--zinc);
-    }
-
-    .feat-card {
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      position: relative;
-      transition: background .4s;
-    }
-
-    .feat-card:hover {
-      background: #0a0a0a;
-    }
-
-    .feat-demo {
-      height: 220px;
-      position: relative;
-      overflow: hidden;
-      border-bottom: 1px solid var(--zinc);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #040404;
-    }
-
-    .feat-demo canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
-
-    .feat-body {
-      padding: 2rem;
-    }
-
-    .feat-eyebrow {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.58rem;
-      letter-spacing: 0.2em;
-      color: var(--purple);
-      text-transform: uppercase;
-      margin-bottom: 0.8rem;
-    }
-
-    .feat-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      line-height: 1.2;
-      margin-bottom: 0.7rem;
-    }
-
-    .feat-desc {
-      font-size: 0.82rem;
-      color: var(--zinc-light);
-      line-height: 1.65;
-    }
-
-    /* demo: stagger dots */
-    .demo-dot {
-      position: absolute;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--purple);
-    }
-
-    /* demo: orbit */
-    .orb-ring {
-      position: absolute;
-      border-radius: 50%;
-      border: 1px solid rgba(162, 89, 255, 0.35);
-    }
-
-    /* demo: typewriter */
-    .tw-cursor {
-      display: inline-block;
-      width: 2px;
-      height: 1em;
-      background: var(--purple);
-      margin-left: 2px;
-      vertical-align: middle;
-    }
-
-    /* demo: path svg */
-    #demo-path-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
-
-    /* demo: wave bars */
-    .wave-bar {
-      position: absolute;
-      bottom: 30px;
-      width: 6px;
-      border-radius: 3px 3px 0 0;
-      background: var(--purple);
-      transform-origin: bottom;
-    }
-
-    /* ============================================
-   ONLY ESSENTIAL OVERRIDES — layout is fluid by default
-   ============================================ */
-
-    /* Hide desktop cursor on touch devices */
-    @media (hover:none) and (pointer:coarse) {
-
-      #cur-dot,
-      #cur-ring,
-      #cur-trail {
-        display: none !important;
-      }
-
-      body {
-        cursor: auto !important;
-      }
-
-      a,
-      button,
-      .projet-row,
-      .stat-box,
-      .chip,
-      .callout-chip,
-      .service-card,
-      .feat-card {
-        cursor: pointer !important;
-      }
-    }
-
-    /* Hamburger visible only on narrow screens */
-    @media(max-width:768px) {
-
-      .nav-links,
-      .nav-status {
-        display: none;
-      }
-
-      #nav-burger {
-        display: flex;
-      }
-
-      .nav-logo {
-        font-size: clamp(0.8rem, 3.5vw, 1rem);
-      }
-
-      /* Hero title smaller floor on tiny phones */
-      .hero-title {
-        font-size: clamp(2.4rem, 13vw, 12rem);
-      }
-
-      .hero-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .btn-primary,
-      .btn-outline {
-        width: 100%;
-        text-align: center;
-      }
-
-      .hero-scroll {
-        display: none;
-      }
-
-      /* Globe fade to subtle watermark */
-      #globe-wrap {
-        opacity: 0.15;
-        width: min(60vw, 280px);
-        height: min(60vw, 280px);
-        right: -4vw;
-        bottom: 8vh;
-        top: auto;
-        transform: none;
-      }
-
-      .globe-ring {
-        display: none;
-      }
-
-      /* Float words tighter */
-      .float-word {
-        padding: 0 1rem;
-        font-size: 0.56rem;
-      }
-
-      /* Project tags hidden on small */
-      .projet-tags {
-        display: none;
-      }
-
-      /* Grid bg simplified */
-      .grid-bg {
-        grid-template-columns: repeat(3, 1fr);
-      }
-
-      .grid-bg span:nth-child(n+4) {
-        display: none;
-      }
-
-      /* Footer stacked */
-      footer {
-        flex-direction: column;
-        text-align: center;
-      }
-
-      /* Door preloader text smaller floor */
-      #loader-name {
-        font-size: clamp(1.2rem, 9vw, 2.5rem);
-      }
-
-      #loader-num {
-        font-size: clamp(2rem, 13vw, 6rem);
-      }
-
-      #loader-line {
-        width: min(70vw, 260px);
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/main.css">
 </head>
 
 <body>
+  <a class="skip-link" href="#work">Skip to projects</a>
 
-  <div id="scroll-prog"></div>
-  <div id="cur-dot"></div>
-  <div id="cur-ring"></div>
-  <canvas id="cur-trail"></canvas>
+  <div id="scroll-prog" aria-hidden="true"></div>
+  <div id="cur-dot" aria-hidden="true"></div>
+  <div id="cur-ring" aria-hidden="true"></div>
+  <canvas id="cur-trail" aria-hidden="true"></canvas>
 
-  <div class="grid-bg" aria-hidden="true">
-    <span></span><span></span><span></span><span></span><span></span><span></span>
-  </div>
+  <div class="grid-bg" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
 
   <!-- LOADER — DOUBLE DOOR -->
   <div id="loader" aria-hidden="true">
-    <!-- LEFT DOOR -->
     <div class="door door-left">
       <span class="door-wm">GM</span>
-      <span class="door-corner dc-tl"></span>
-      <span class="door-corner dc-bl"></span>
+      <span class="door-corner dc-tl"></span><span class="door-corner dc-bl"></span>
     </div>
-    <!-- RIGHT DOOR -->
     <div class="door door-right">
       <span class="door-wm">26</span>
-      <span class="door-corner dc-tr"></span>
-      <span class="door-corner dc-br"></span>
+      <span class="door-corner dc-tr"></span><span class="door-corner dc-br"></span>
     </div>
-    <!-- CENTER CONTENT (sits above both doors) -->
     <div id="loader-center">
-      <div id="loader-name">
-        <span id="loader-name-inner">GUILI <em>M.</em></span>
-      </div>
+      <div id="loader-name"><span id="loader-name-inner">GUILI <em>M.</em></span></div>
       <div id="loader-progress-wrap">
         <div id="loader-num">00</div>
-        <div id="loader-line">
-          <div id="loader-fill"></div>
-        </div>
-        <div id="loader-label">Initializing...</div>
+        <div id="loader-line"><div id="loader-fill"></div></div>
+        <div id="loader-label">Initializing…</div>
       </div>
     </div>
   </div>
 
   <!-- NAV -->
-  <nav>
-    <div class="nav-logo">Guili Monghiro.</div>
+  <nav class="site-nav" aria-label="Main">
+    <a class="nav-logo" href="#hero">Guili Monghiro<span>.</span></a>
     <div class="nav-links">
-      <a href="#projets">Projects</a>
+      <a href="#work">Work</a>
       <a href="#services">Services</a>
       <a href="#about">About</a>
+      <a href="#kinetix-section">Kinetix</a>
       <a href="#contact">Contact</a>
     </div>
-    <div class="nav-status">
-      <span class="nav-status-dot"></span>
-      <span>Available</span>
+    <div class="nav-right">
+      <div class="nav-status"><span class="nav-status-dot"></span><span>Available</span></div>
+      <button class="theme-switch" type="button" data-theme-toggle aria-label="Switch between dark and light theme">
+        <span class="ts-word" data-w="dark">Dark</span>
+        <span class="ts-track"><span class="ts-orb"></span></span>
+        <span class="ts-word" data-w="light">Light</span>
+      </button>
+      <button id="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span><span></span>
+      </button>
     </div>
-    <button id="nav-burger" aria-label="Menu" onclick="toggleMobileNav()">
-      <span></span><span></span><span></span>
-    </button>
   </nav>
 
-  <!-- MOBILE NAV OVERLAY -->
   <div id="mobile-nav" aria-hidden="true">
-    <a href="#projets" onclick="toggleMobileNav()">Projects</a>
-    <a href="#services" onclick="toggleMobileNav()">Services</a>
-    <a href="#about" onclick="toggleMobileNav()">About</a>
-    <a href="#kinetix-section" onclick="toggleMobileNav()">Kinetix</a>
-    <a href="#contact" onclick="toggleMobileNav()">Contact</a>
+    <a href="#work">Work</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#kinetix-section">Kinetix</a>
+    <a href="#contact">Contact</a>
     <div id="mobile-nav-foot">Kinshasa, DRC ✦ Available</div>
   </div>
 
-  <!-- HERO -->
-  <section id="hero">
-    <!-- GLOBE -->
-    <div id="globe-wrap" aria-hidden="true">
-      <div class="globe-ring"></div>
-      <div class="globe-ring"></div>
-      <canvas id="globe-canvas"></canvas>
-    </div>
-
-    <div class="hero-eyebrow" id="hero-ey">
-      Kinshasa, DRC — Developer & Designer
-    </div>
-    <h1 class="hero-title" aria-label="Développeur Créatif">
-      <span class="line"><span>DEVELOPER</span></span>
-      <span class="line"><span class="accent" id="scr-word">CRÉATIF</span></span>
-    </h1>
-    <div class="hero-bottom">
-      <p class="hero-sub" id="hero-sub">
-        I build premium web interfaces — living systems that move, breathe, and leave a lasting impression. Based in
-        Kinshasa, available worldwide.
-      </p>
-      <div class="hero-cta" id="hero-cta">
-        <button class="btn-primary"
-          onclick="document.getElementById('projets').scrollIntoView({behavior:'smooth'})">View projects</button>
-        <button class="btn-outline"
-          onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact me</button>
+  <main>
+    <!-- HERO -->
+    <section id="hero">
+      <div id="globe-wrap" aria-hidden="true">
+        <div class="globe-ring"></div>
+        <div class="globe-ring"></div>
+        <canvas id="globe-canvas"></canvas>
       </div>
-    </div>
-    <div class="hero-scroll" id="hero-scroll" aria-hidden="true">scroll to explore</div>
-  </section>
+      <span class="hero-index" aria-hidden="true">Portfolio — Vol. 26</span>
 
-  <!-- FLOATING BANDS -->
-  <div class="float-band" aria-hidden="true">
-    <div class="float-track left" id="fl-left"></div>
-  </div>
-  <div class="float-band" aria-hidden="true">
-    <div class="float-track right" id="fl-right"></div>
-  </div>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="about-text reveal-l">
-      <div class="section-label">About</div>
-      <h2>Passionate about motion and experience.</h2>
-      <p>I help brands and businesses stand out with websites that aren't just tools — but immersive experiences. My
-        secret: blending pure technical skill with artistic sensibility.</p>
-      <div class="about-meta">
-        <div class="meta-row"><span class="dot">◆</span><span>Kinshasa / Lingwala, DRC</span></div>
-        <div class="meta-row"><span class="dot">◆</span><span>guilimonghiro0@gmail.com</span></div>
-        <div class="meta-row"><span class="dot">◆</span><span>Available pour freelance & projets ambitieux</span></div>
-      </div>
-    </div>
-    <div class="about-right reveal-r" style="transition-delay:.15s">
-      <div class="stat-grid">
-        <div class="stat-box">
-          <h3>30<em>+</em></h3>
-          <p>Projects completed</p>
-        </div>
-        <div class="stat-box">
-          <h3>2<em>ans</em></h3>
-          <p>Of experience</p>
-        </div>
-      </div>
-      <div class="skills-box">
-        <p class="skills-title">Key skills</p>
-        <div class="chips">
-          <span class="chip">React</span><span class="chip">TypeScript</span>
-          <span class="chip">GSAP</span><span class="chip">Three.js</span>
-          <span class="chip">Tailwind</span><span class="chip">Django</span>
-          <span class="chip">Django REST</span><span class="chip">PostgreSQL</span>
-          <span class="chip">Framer Motion</span><span class="chip">UI Design</span>
-          <span class="chip">Claude API</span><span class="chip">WeasyPrint</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SERVICES -->
-  <section id="services">
-    <div class="services-header reveal">
-      <h2>What I<br>do</h2>
-      <span class="count"
-        style="font-family:'DM Mono',monospace;font-size:.72rem;color:var(--zinc-light);letter-spacing:.1em;">— 04
-        SERVICES</span>
-    </div>
-    <div class="services-grid">
-      <div class="service-card reveal" style="transition-delay:0s">
-        <span class="svc-num">01</span>
-        <div class="svc-icon">⚡</div>
-        <h3 class="svc-title">Premium<br>UI/UX Design</h3>
-        <p class="svc-desc">Interfaces that stick in memory. Every pixel is intentional, every animation has a purpose.
+      <div class="hero-eyebrow" data-intro>Kinshasa, DRC — Developer &amp; Designer</div>
+      <h1 class="hero-title" aria-label="Creative Developer">
+        <span class="line"><span>DEVELOPER</span></span>
+        <span class="line"><span class="accent" id="scr-word">CREATIVE</span></span>
+      </h1>
+      <div class="hero-bottom">
+        <p class="hero-sub" data-intro>
+          I build premium web products — living systems that move, breathe and leave a lasting impression.
+          Founder of Kinetix &amp; EduFirst. Based in Kinshasa, available worldwide.
         </p>
-        <div class="svc-tags"><span class="svc-tag">Figma</span><span class="svc-tag">GSAP</span><span
-            class="svc-tag">Motion</span></div>
+        <div class="hero-cta" data-intro>
+          <a class="btn btn-primary" href="#work">View projects <span class="arr">↗</span></a>
+          <a class="btn btn-outline" href="#contact">Contact me</a>
+        </div>
       </div>
-      <div class="service-card reveal" style="transition-delay:.08s">
-        <span class="svc-num">02</span>
-        <div class="svc-icon">🌐</div>
-        <h3 class="svc-title">Fullstack<br>Development</h3>
-        <p class="svc-desc">From database to interface — complete, scalable, secure web applications.</p>
-        <div class="svc-tags"><span class="svc-tag">React</span><span class="svc-tag">Django</span><span
-            class="svc-tag">PostgreSQL</span></div>
-      </div>
-      <div class="service-card reveal" style="transition-delay:.16s">
-        <span class="svc-num">03</span>
-        <div class="svc-icon">🤖</div>
-        <h3 class="svc-title">AI<br>Integration</h3>
-        <p class="svc-desc">AI-generated report cards, failure prediction, smart tutors — AI powering African education.
-        </p>
-        <div class="svc-tags"><span class="svc-tag">Claude API</span><span class="svc-tag">Anthropic</span><span
-            class="svc-tag">ML</span></div>
-      </div>
-      <div class="service-card reveal" style="transition-delay:.24s">
-        <span class="svc-num">04</span>
-        <div class="svc-icon">🚀</div>
-        <h3 class="svc-title">SaaS &<br>Platforms</h3>
-        <p class="svc-desc">Multi-tenant SaaS architecture, role systems, God-mode dashboards, and custom business
-          tools.</p>
-        <div class="svc-tags"><span class="svc-tag">SaaS</span><span class="svc-tag">DRF</span><span
-            class="svc-tag">JWT</span></div>
-      </div>
-    </div>
-  </section>
+      <div class="hero-scroll" data-intro aria-hidden="true">scroll to explore</div>
+    </section>
 
-  <!-- 6 LIVE DEMO FEATURE CARDS -->
-  <section id="features">
-    <div class="feat-header reveal">
-      <div class="section-label">What I master</div>
-      <h2>Animations<br>in action.</h2>
-    </div>
-    <div class="feat-grid">
+    <div class="float-band" aria-hidden="true"><div class="float-track left" id="fl-left"></div></div>
+    <div class="float-band" aria-hidden="true"><div class="float-track right" id="fl-right"></div></div>
 
-      <!-- 1. STAGGER DOTS -->
-      <div class="feat-card reveal">
-        <div class="feat-demo" id="demo-stagger" aria-hidden="true"></div>
-        <div class="feat-body">
-          <p class="feat-eyebrow">01 — GSAP Stagger</p>
-          <h3 class="feat-title">Cascade entrances</h3>
-          <p class="feat-desc">Each element arrives with a calculated delay — stagger effects for interfaces with
-            rhythm.</p>
+    <!-- WORK -->
+    <section id="work" class="sec" aria-labelledby="work-title">
+      <div class="sec-head reveal">
+        <div>
+          <div class="section-label">Selected work</div>
+          <h2 id="work-title">Things I've<br><em>shipped.</em></h2>
+        </div>
+        <div>
+          <p class="count" id="work-count" aria-live="polite"></p>
         </div>
       </div>
 
-      <!-- 2. ORBITING RINGS -->
-      <div class="feat-card reveal" style="transition-delay:.07s">
-        <div class="feat-demo" id="demo-orbit" aria-hidden="true"></div>
-        <div class="feat-body">
-          <p class="feat-eyebrow">02 — CSS + JS</p>
-          <h3 class="feat-title">Orbits & rotations</h3>
-          <p class="feat-desc">Animated circular compositions — globes, loaders, spherical data visualizations.</p>
-        </div>
-      </div>
+      <div class="work-filters reveal" role="group" aria-label="Filter projects" id="work-filters"></div>
+      <div style="height:clamp(1.5rem,3vw,2.5rem)"></div>
 
-      <!-- 3. TYPEWRITER / SCRAMBLE -->
-      <div class="feat-card reveal" style="transition-delay:.14s">
-        <div class="feat-demo" id="demo-type" aria-hidden="true">
-          <div
-            style="font-family:'DM Mono',monospace;font-size:1.1rem;letter-spacing:.1em;color:var(--white);position:relative;z-index:1;padding:0 2rem;text-align:center;">
-            <span id="tw-text">INTERFACE</span><span class="tw-cursor" id="tw-cur"></span>
-          </div>
-        </div>
-        <div class="feat-body">
-          <p class="feat-eyebrow">03 — Text Scramble</p>
-          <h3 class="feat-title">Living text</h3>
-          <p class="feat-desc">Scramble, typewriter, split-text — words that reveal themselves letter by letter with
-            character.</p>
-        </div>
-      </div>
+      <div class="work-grid" id="work-grid"></div>
+      <p class="work-empty" id="work-empty">No featured project in this category — see the archive below.</p>
 
-      <!-- 4. WAVE BARS -->
-      <div class="feat-card reveal" style="transition-delay:.21s">
-        <div class="feat-demo" id="demo-wave" aria-hidden="true"></div>
-        <div class="feat-body">
-          <p class="feat-eyebrow">04 — Canvas animation</p>
-          <h3 class="feat-title">Audio visualization</h3>
-          <p class="feat-desc">Bars, waves, particles — Canvas effects that bring data and music interfaces to life.</p>
+      <div class="archive reveal">
+        <div class="archive-head">
+          <h3>Archive</h3>
+          <span class="count" id="archive-count"></span>
         </div>
+        <div class="archive-list" id="archive-list"></div>
       </div>
+    </section>
 
-      <!-- 5. MAGNETIC PARTICLES -->
-      <div class="feat-card reveal" style="transition-delay:.28s">
-        <div class="feat-demo" id="demo-particles" aria-hidden="true">
-          <canvas id="pc" style="position:absolute;inset:0;width:100%;height:100%;"></canvas>
-        </div>
-        <div class="feat-body">
-          <p class="feat-eyebrow">05 — Particle system</p>
-          <h3 class="feat-title">Particle field</h3>
-          <p class="feat-desc">Mouse-reactive particle systems — explosive, magnetic, or gravitational effects.</p>
-        </div>
-      </div>
-
-      <!-- 6. MORPHING SHAPE -->
-      <div class="feat-card reveal" style="transition-delay:.35s">
-        <div class="feat-demo" id="demo-morph" aria-hidden="true">
-          <svg id="morph-svg" viewBox="0 0 200 200" style="position:absolute;inset:0;width:100%;height:100%;"
-            aria-hidden="true">
-            <path id="morph-path" fill="none" stroke="rgba(162,89,255,0.7)" stroke-width="1.5" />
-            <circle id="morph-dot" r="5" fill="var(--purple)" />
-          </svg>
-        </div>
-        <div class="feat-body">
-          <p class="feat-eyebrow">06 — SVG motion path</p>
-          <h3 class="feat-title">Paths & morphing</h3>
-          <p class="feat-desc">Animated SVGs — lines that draw themselves, shapes that morph, objects that follow a
-            path.</p>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- EDUFIRST CALLOUT -->
-  <div id="edufirst" class="reveal" style="transition-delay:.05s">
-    <div class="callout-eyebrow">Flagship project — In development</div>
-    <h2>Building the <em>reference</em> school management platform for Africa.</h2>
-    <div class="callout-chips">
-      <span class="callout-chip">AI-generated PDF reports</span>
-      <span class="callout-chip">Attendance tracking</span>
-      <span class="callout-chip">God-mode dashboard</span>
-      <span class="callout-chip">Kindergarten → University LMD</span>
-      <span class="callout-chip">WhatsApp Business payments</span>
-      <span class="callout-chip">AI failure prediction</span>
-      <span class="callout-chip">Facial recognition</span>
-      <span class="callout-chip">Multi-school / Multi-roles</span>
-    </div>
-  </div>
-
-  <!-- PROJETS -->
-  <section id="projets">
-    <div class="projets-header reveal">
-      <h2>Projects<br>sélectionnés</h2>
-      <span class="count">— 03 PROJECTS</span>
-    </div>
-    <div class="projets-list">
-      <div class="projet-row reveal" data-p="0">
-        <span class="projet-num">01</span>
-        <span class="projet-name">Finance Application</span>
-        <div class="projet-tags"><span class="projet-tag">React</span><span class="projet-tag">Charts</span><span
-            class="projet-tag">Realtime</span></div>
-        <div class="proj-arrow">↗</div>
-      </div>
-      <div class="projet-expand" id="exp-0">
-        <div class="proj-exp-inner">
-          <div>
-            <h4>About</h4>
-            <p>Complex interface with real-time animated charts. Multi-account dashboards, live data streams,
-              interactive visualizations optimized for performance.</p>
-          </div>
-          <div>
-            <h4>Stack</h4>
-            <p>React + TypeScript, animated Chart.js, WebSocket for live data, modular architecture and optimized state
-              management.</p>
-          </div>
-        </div>
-      </div>
-      <div class="projet-row reveal" style="transition-delay:.1s" data-p="1">
-        <span class="projet-num">02</span>
-        <span class="projet-name">Premium E-commerce Website</span>
-        <div class="projet-tags"><span class="projet-tag">UI/UX</span><span class="projet-tag">Animation</span><span
-            class="projet-tag">Luxe</span></div>
-        <div class="proj-arrow">↗</div>
-      </div>
-      <div class="projet-expand" id="exp-1">
-        <div class="proj-exp-inner">
-          <div>
-            <h4>About</h4>
-            <p>Minimalist, high-end shopping experience. Smooth transitions, product micro-interactions,
-              conversion-optimized checkout.</p>
-          </div>
-          <div>
-            <h4>Stack</h4>
-            <p>React + Framer Motion, Tailwind CSS, custom page animations, cohesive UX-centered design system.</p>
-          </div>
-        </div>
-      </div>
-      <div class="projet-row reveal" style="transition-delay:.2s" data-p="2">
-        <span class="projet-num">03</span>
-        <span class="projet-name">EduFirst — School Management</span>
-        <div class="projet-tags"><span class="projet-tag">SaaS</span><span class="projet-tag">IA</span><span
-            class="projet-tag">DRC</span></div>
-        <div class="proj-arrow">↗</div>
-      </div>
-      <div class="projet-expand" id="exp-2">
-        <div class="proj-exp-inner">
-          <div>
-            <h4>About</h4>
-            <p>SaaS school management platform targeting Africa. AI-generated PDF reports (Claude API), role-specific
-              dashboards, attendance tracking, failure prediction.</p>
-          </div>
-          <div>
-            <h4>Stack</h4>
-            <p>React + Vite + TypeScript, shadcn/ui, Framer Motion — Django + DRF + JWT + PostgreSQL, WeasyPrint,
-              Anthropic SDK.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- KINETIX AGENCY -->
-  <section id="kinetix-section">
-    <div class="kinetix-inner reveal">
-      <div class="kinetix-top">
-        <div class="kinetix-logo-text">
-          <div class="k-tag">Founder & System Architect</div>
-          <h2><span>&lt;</span>KINETIX<span>.</span><span style="color:var(--white)">/&gt;</span></h2>
-        </div>
-        <span class="kinetix-role">OWNER — KINSHASA, GOMBE</span>
-      </div>
-
-      <p class="kinetix-desc">
-        I founded <strong style="color:var(--white)">Kinetix Agency</strong> after a harsh reality check: 90% of
-        websites in the DRC were slow, insecure, and built on outdated templates. Kinetix was born as a digital special
-        force — to change that. We help ambitious companies dominate their market through technology.
+    <!-- DARK / LIGHT MANIFESTO -->
+    <section id="modes" aria-label="Theme switch">
+      <p class="modes-line reveal">
+        <span class="muted">Ideas are born in the</span>
+        <button class="mode-word" type="button" data-set="dark" aria-label="Switch to dark theme">Dark<span class="state">● ON</span></button>
+        <br>
+        <span class="muted">products ship in the</span>
+        <button class="mode-word" type="button" data-set="light" aria-label="Switch to light theme">Light<span class="state">● ON</span></button>
       </p>
+      <p class="modes-hint reveal">Click a word to switch the world — or press <kbd>T</kbd></p>
+    </section>
 
-      <div class="kinetix-stats">
-        <div class="k-stat">
-          <h4>2026<span>.</span></h4>
-          <p>Year founded</p>
+    <!-- SERVICES -->
+    <section id="services" class="sec">
+      <div class="sec-head reveal">
+        <div>
+          <div class="section-label">Services</div>
+          <h2>What I<br><em>do.</em></h2>
         </div>
-        <div class="k-stat">
-          <h4>3<span>+</span></h4>
-          <p>Engineers in the team</p>
-        </div>
-        <div class="k-stat">
-          <h4>5<span>+</span></h4>
-          <p>Active clients</p>
-        </div>
-        <div class="k-stat">
-          <h4>RDC<span>.</span></h4>
-          <p>Primary market</p>
-        </div>
+        <span class="count">— 04 SERVICES</span>
       </div>
+      <div class="services-grid">
+        <article class="service-card reveal">
+          <span class="svc-num">01</span>
+          <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3h18v14H3zM8 21h8M12 17v4"/></svg></div>
+          <h3 class="svc-title">Premium<br>UI/UX Design</h3>
+          <p class="svc-desc">Interfaces that stick in memory. Every pixel is intentional, every animation has a purpose.</p>
+          <div class="svc-tags"><span class="svc-tag">Figma</span><span class="svc-tag">GSAP</span><span class="svc-tag">Motion</span></div>
+        </article>
+        <article class="service-card reveal" style="transition-delay:.08s">
+          <span class="svc-num">02</span>
+          <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg></div>
+          <h3 class="svc-title">Full-stack<br>Development</h3>
+          <p class="svc-desc">From database to interface — complete, scalable, secure web applications.</p>
+          <div class="svc-tags"><span class="svc-tag">React</span><span class="svc-tag">Django</span><span class="svc-tag">PostgreSQL</span></div>
+        </article>
+        <article class="service-card reveal" style="transition-delay:.16s">
+          <span class="svc-num">03</span>
+          <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.5 2.5M16.5 16.5 19 19M19 5l-2.5 2.5M7.5 16.5 5 19"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <h3 class="svc-title">AI<br>Integration</h3>
+          <p class="svc-desc">AI-generated report cards, failure prediction, smart assistants — AI that serves real users.</p>
+          <div class="svc-tags"><span class="svc-tag">Claude API</span><span class="svc-tag">Python</span><span class="svc-tag">ML</span></div>
+        </article>
+        <article class="service-card reveal" style="transition-delay:.24s">
+          <span class="svc-num">04</span>
+          <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20h16M6 16V9M10 16V5M14 16v-6M18 16V7"/></svg></div>
+          <h3 class="svc-title">SaaS &amp;<br>Platforms</h3>
+          <p class="svc-desc">Multi-tenant architecture, role systems, admin dashboards and custom business tools.</p>
+          <div class="svc-tags"><span class="svc-tag">SaaS</span><span class="svc-tag">DRF</span><span class="svc-tag">JWT</span></div>
+        </article>
+      </div>
+    </section>
 
-      <div class="k-clients-label">Clients & Partners</div>
-      <div class="k-clients-row">
-        <span class="k-client">Rawbank</span>
-        <span class="k-client">Airtel</span>
-        <span class="k-client">Canal+</span>
-        <span class="k-client">WE_ACT</span>
-        <span class="k-client">Talk by Ezer</span>
-      </div>
-
-      <div class="k-clients-label">The core unit</div>
-      <div class="kinetix-team">
-        <div class="k-member">
-          <span class="k-member-name">Guili Monghiro</span>
-          <span class="k-member-role">System Architect & Founder</span>
-          <span class="k-member-tag">React · Django · Three.js · Claude API</span>
-        </div>
-        <div class="k-member">
-          <span class="k-member-name">Narcisse M.</span>
-          <span class="k-member-role">Fullstack Engineer</span>
-          <span class="k-member-tag">Node.js · React Native · PostgreSQL</span>
-        </div>
-        <div class="k-member">
-          <span class="k-member-name">Ephraim Y.</span>
-          <span class="k-member-role">Lead Engineer 3D</span>
-          <span class="k-member-tag">Blender · Spline · WebGL · GSAP</span>
+    <!-- ABOUT -->
+    <section id="about" class="sec">
+      <div class="about-text reveal">
+        <div class="section-label">About</div>
+        <h2>Passionate about <em>motion</em> and experience.</h2>
+        <p>I help brands and businesses stand out with products that aren't just tools — but immersive experiences.
+          My secret: blending engineering rigour with artistic sensibility, from the database schema to the last
+          micro-interaction.</p>
+        <div class="about-meta">
+          <div class="meta-row"><span class="dot">◆</span><span>Kinshasa / Lingwala, DRC</span></div>
+          <div class="meta-row"><span class="dot">◆</span><span>guilimonghiro0@gmail.com</span></div>
+          <div class="meta-row"><span class="dot">◆</span><span>Available for freelance &amp; ambitious projects</span></div>
         </div>
       </div>
+      <div class="about-right reveal" style="transition-delay:.15s">
+        <div class="stat-grid">
+          <div class="stat-box"><strong><span data-count="30">0</span><em>+</em></strong><span class="stat-lbl">Projects completed</span></div>
+          <div class="stat-box"><strong><span data-count="7">0</span><em>↗</em></strong><span class="stat-lbl">Products live</span></div>
+          <div class="stat-box"><strong><span data-count="2">0</span><em>yrs</em></strong><span class="stat-lbl">Of experience</span></div>
+        </div>
+        <div class="skills-box">
+          <p class="skills-title">Key skills</p>
+          <div class="chips">
+            <span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Vite</span>
+            <span class="chip">GSAP</span><span class="chip">Three.js</span><span class="chip">Tailwind</span>
+            <span class="chip">Django</span><span class="chip">Django REST</span><span class="chip">PostgreSQL</span>
+            <span class="chip">Python</span><span class="chip">Kotlin</span><span class="chip">Framer Motion</span>
+            <span class="chip">UI Design</span><span class="chip">Claude API</span><span class="chip">WeasyPrint</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <a href="https://wa.me/message/BVQ7YLS7PGQ6L1" target="_blank" class="kinetix-link">Contact Kinetix Agency</a>
-    </div>
-  </section>
+    <!-- LIVE DEMOS -->
+    <section id="features" class="sec">
+      <div class="sec-head reveal">
+        <div>
+          <div class="section-label">What I master</div>
+          <h2>Animations<br><em>in action.</em></h2>
+        </div>
+        <span class="count">— LIVE, NOT VIDEOS</span>
+      </div>
+      <div class="feat-grid">
+        <div class="feat-card reveal">
+          <div class="feat-demo" id="demo-stagger" aria-hidden="true"></div>
+          <div class="feat-body"><p class="feat-eyebrow">01 — Stagger</p><h3 class="feat-title">Cascade entrances</h3>
+            <p class="feat-desc">Each element arrives with a calculated delay — interfaces with rhythm.</p></div>
+        </div>
+        <div class="feat-card reveal" style="transition-delay:.07s">
+          <div class="feat-demo" id="demo-orbit" aria-hidden="true"></div>
+          <div class="feat-body"><p class="feat-eyebrow">02 — CSS + JS</p><h3 class="feat-title">Orbits &amp; rotations</h3>
+            <p class="feat-desc">Circular compositions — globes, loaders, spherical data visualisations.</p></div>
+        </div>
+        <div class="feat-card reveal" style="transition-delay:.14s">
+          <div class="feat-demo" aria-hidden="true"><div><span class="tw-word" id="tw-text">INTERFACE</span><span class="tw-cursor"></span></div></div>
+          <div class="feat-body"><p class="feat-eyebrow">03 — Text scramble</p><h3 class="feat-title">Living text</h3>
+            <p class="feat-desc">Scramble, typewriter, split-text — words that reveal themselves with character.</p></div>
+        </div>
+        <div class="feat-card reveal">
+          <div class="feat-demo" id="demo-wave" aria-hidden="true"></div>
+          <div class="feat-body"><p class="feat-eyebrow">04 — Canvas</p><h3 class="feat-title">Audio visualisation</h3>
+            <p class="feat-desc">Bars, waves, particles — effects that bring data and music to life.</p></div>
+        </div>
+        <div class="feat-card reveal" style="transition-delay:.07s">
+          <div class="feat-demo" id="demo-particles" aria-hidden="true"><canvas id="pc" style="position:absolute;inset:0;width:100%;height:100%"></canvas></div>
+          <div class="feat-body"><p class="feat-eyebrow">05 — Particles</p><h3 class="feat-title">Particle field</h3>
+            <p class="feat-desc">Mouse-reactive systems — magnetic, explosive or gravitational. Try it.</p></div>
+        </div>
+        <div class="feat-card reveal" style="transition-delay:.14s">
+          <div class="feat-demo" aria-hidden="true">
+            <svg viewBox="0 0 200 200" style="position:absolute;inset:0;width:100%;height:100%">
+              <path id="morph-path" fill="none" stroke="var(--accent)" stroke-width="1.5" />
+              <circle id="morph-dot" r="5" fill="var(--accent)" />
+            </svg>
+          </div>
+          <div class="feat-body"><p class="feat-eyebrow">06 — SVG paths</p><h3 class="feat-title">Paths &amp; morphing</h3>
+            <p class="feat-desc">Lines that draw themselves, shapes that morph, objects that follow a path.</p></div>
+        </div>
+      </div>
+    </section>
 
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="section-label reveal">Contact</div>
-    <h2 class="contact-big reveal">
-      <a href="mailto:guilimonghiro0@gmail.com" id="contact-word">LET'S TALK</a>
-    </h2>
-    <div class="contact-info reveal" style="transition-delay:.15s">
-      <div class="ci-item">
-        <span class="ci-label">Email</span>
-        <a href="mailto:guilimonghiro0@gmail.com">guilimonghiro0@gmail.com</a>
+    <!-- KINETIX -->
+    <section id="kinetix-section">
+      <div class="kinetix-inner reveal">
+        <div class="kinetix-top">
+          <div>
+            <div class="k-tag">Founder &amp; System Architect</div>
+            <h2><span>&lt;</span>KINETIX<span>.</span>/&gt;</h2>
+          </div>
+          <span class="kinetix-role">OWNER — KINSHASA, GOMBE</span>
+        </div>
+        <p class="kinetix-desc">
+          I founded <strong>Kinetix Agency</strong> after a harsh reality check: most websites in the DRC were slow,
+          insecure and built on outdated templates. Kinetix was born as a digital special force to change that — we help
+          ambitious companies dominate their market through technology.
+        </p>
+        <div class="kinetix-stats">
+          <div class="k-stat"><strong>2026<span>.</span></strong><p>Year founded</p></div>
+          <div class="k-stat"><strong>3<span>+</span></strong><p>Engineers in the team</p></div>
+          <div class="k-stat"><strong>5<span>+</span></strong><p>Active clients</p></div>
+          <div class="k-stat"><strong>DRC<span>.</span></strong><p>Primary market</p></div>
+        </div>
+        <p class="k-label">Clients &amp; partners</p>
+        <div class="k-clients-row">
+          <span class="k-client">Rawbank</span><span class="k-client">Airtel</span><span class="k-client">Canal+</span>
+          <span class="k-client">WE_ACT</span><span class="k-client">Talk by Ezer</span><span class="k-client">EMPRINT-ID</span>
+        </div>
+        <p class="k-label">The core unit</p>
+        <div class="kinetix-team">
+          <div class="k-member"><span class="k-member-name">Guili Monghiro</span><span class="k-member-role">System Architect &amp; Founder</span><span class="k-member-tag">React · Django · Three.js · Claude API</span></div>
+          <div class="k-member"><span class="k-member-name">Narcisse M.</span><span class="k-member-role">Full-stack Engineer</span><span class="k-member-tag">Node.js · React Native · PostgreSQL</span></div>
+          <div class="k-member"><span class="k-member-name">Ephraim Y.</span><span class="k-member-role">Lead 3D Engineer</span><span class="k-member-tag">Blender · Spline · WebGL · GSAP</span></div>
+        </div>
+        <a href="https://wa.me/message/BVQ7YLS7PGQ6L1" target="_blank" rel="noopener" class="kinetix-link">Contact Kinetix Agency <span>↗</span></a>
       </div>
-      <div class="ci-item">
-        <span class="ci-label">Localisation</span>
-        <a href="#">Kinshasa, DRC</a>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-label reveal">Contact</div>
+      <h2 class="contact-big reveal"><a href="mailto:guilimonghiro0@gmail.com" id="contact-word">LET'S TALK</a></h2>
+      <div class="contact-info reveal">
+        <div class="ci-item"><span class="ci-label">Email</span><a href="mailto:guilimonghiro0@gmail.com">guilimonghiro0@gmail.com</a></div>
+        <div class="ci-item"><span class="ci-label">WhatsApp</span><a href="https://wa.me/message/BVQ7YLS7PGQ6L1" target="_blank" rel="noopener">Message me ↗</a></div>
+        <div class="ci-item"><span class="ci-label">GitHub</span><a href="https://github.com/guili007" target="_blank" rel="noopener">@guili007 ↗</a></div>
+        <div class="ci-item"><span class="ci-label">Location</span><span style="font-weight:600">Kinshasa, DRC — remote worldwide</span></div>
       </div>
-      <div class="ci-item">
-        <span class="ci-label">Réseaux</span>
-        <a href="#">Instagram / LinkedIn</a>
-      </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer>
-    <span>© 2026 Guili Monghiro — All rights reserved</span>
-    <span>Founder of <strong style="color:#3B82F6;font-style:normal;">KINETIX.</strong> ✦ Kinshasa, DRC</span>
+    <span>© <span id="year">2026</span> Guili Monghiro — All rights reserved</span>
+    <span>Founder of <strong>KINETIX.</strong> ✦ Kinshasa, DRC</span>
+    <button class="to-top" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top ↑</button>
   </footer>
 
-  <!-- THREE.JS -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <!-- GSAP -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script>
-    // ==============================
-    // HAMBURGER MOBILE NAV
-    // ==============================
-    function toggleMobileNav() {
-      const nav = document.getElementById('mobile-nav');
-      const burger = document.getElementById('nav-burger');
-      const isOpen = nav.classList.contains('open');
-      nav.classList.toggle('open');
-      burger.classList.toggle('open');
-      nav.setAttribute('aria-hidden', isOpen ? 'true' : 'false');
-      document.body.style.overflow = isOpen ? '' : 'hidden';
-    }
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') {
-        document.getElementById('mobile-nav').classList.remove('open');
-        document.getElementById('nav-burger').classList.remove('open');
-        document.body.style.overflow = '';
-      }
-    });
+  <!-- CASE STUDY DIALOG -->
+  <dialog class="case" id="case" aria-labelledby="case-title">
+    <button class="case-close" type="button" aria-label="Close" data-close>✕</button>
+    <div id="case-content"></div>
+  </dialog>
 
-    // ==============================
-    // FLOATING BANDS CONTENT
-    // ==============================
-    const leftWords = ['React', 'TypeScript', 'GSAP', 'Three.js', 'Django', 'PostgreSQL', 'Framer Motion', 'Tailwind', 'UI Design', 'Claude API', 'Kinshasa DRC', 'SaaS', 'Animation', 'Fullstack', 'EduFirst'];
-    const rightWords = ['🌍 Africa', 'Fullstack Dev', 'Python', 'JWT Auth', 'WeasyPrint', 'Vite', 'shadcn/ui', 'REST API', 'Anthropic SDK', 'PostgreSQL', 'Motion Design', 'AI Reports', 'Multi-tenant', 'Node.js', 'WebGL'];
-
-    function buildBand(id, arr, accent) {
-      const el = document.getElementById(id);
-      let html = '';
-      for (let i = 0; i < 3; i++) arr.forEach((w, j) => {
-        const cls = accent && j % 5 === 0 ? 'float-word accent-w' : 'float-word';
-        html += `<span class="${cls}">${w}</span>`;
-      });
-      el.innerHTML = html;
-    }
-    buildBand('fl-left', leftWords, true);
-    buildBand('fl-right', rightWords, false);
-
-    // ==============================
-    // CURSOR SYSTEM
-    // ==============================
-    const curDot = document.getElementById('cur-dot');
-    const curRing = document.getElementById('cur-ring');
-    const trailCanvas = document.getElementById('cur-trail');
-    const tctx = trailCanvas.getContext('2d');
-    trailCanvas.width = window.innerWidth;
-    trailCanvas.height = window.innerHeight;
-    trailCanvas.style.cssText = 'position:fixed;top:0;left:0;pointer-events:none;z-index:9995;';
-    window.addEventListener('resize', () => { trailCanvas.width = window.innerWidth; trailCanvas.height = window.innerHeight; });
-
-    let mx = -200, my = -200, rx = -200, ry = -200;
-    const trail = [];
-    const MAX_TRAIL = 22;
-
-    document.addEventListener('mousemove', e => {
-      mx = e.clientX; my = e.clientY;
-      trail.push({ x: mx, y: my, life: 1 });
-      if (trail.length > MAX_TRAIL) trail.shift();
-      curDot.style.transform = `translate(${mx - 2.5}px, ${my - 2.5}px)`;
-    });
-
-    (function curLoop() {
-      // smooth ring
-      rx += (mx - rx) * 0.13;
-      ry += (my - ry) * 0.13;
-      curRing.style.transform = `translate(${rx - 17}px, ${ry - 17}px)`;
-      // trail paint
-      tctx.clearRect(0, 0, trailCanvas.width, trailCanvas.height);
-      for (let i = 0; i < trail.length; i++) {
-        const t = trail[i];
-        const frac = i / trail.length;
-        tctx.beginPath();
-        tctx.arc(t.x, t.y, frac * 4, 0, Math.PI * 2);
-        tctx.fillStyle = `rgba(162,89,255,${frac * 0.35})`;
-        tctx.fill();
-      }
-      requestAnimationFrame(curLoop);
-    })();
-
-    document.querySelectorAll('a,button,.stat-box,.chip,.projet-row,.callout-chip,.service-card').forEach(el => {
-      el.addEventListener('mouseenter', () => document.body.classList.add('mag'));
-      el.addEventListener('mouseleave', () => document.body.classList.remove('mag'));
-    });
-
-    // ==============================
-    // SCROLL PROGRESS
-    // ==============================
-    window.addEventListener('scroll', () => {
-      const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
-      document.getElementById('scroll-prog').style.width = pct + '%';
-    });
-
-    // ==============================
-    // LOADER
-    // ==============================
-    let prog = 0;
-    const loaderNum = document.getElementById('loader-num');
-    const loaderFill = document.getElementById('loader-fill');
-    const loaderEl = document.getElementById('loader');
-
-    const loadTick = setInterval(() => {
-      prog += Math.random() * 11 + 2;
-      if (prog >= 100) { prog = 100; clearInterval(loadTick); setTimeout(intro, 300); }
-      loaderNum.textContent = Math.floor(prog).toString().padStart(2, '0');
-      loaderFill.style.transform = `translateX(${prog - 100}%)`;
-      // Reveal name when reaches 30%
-      if (prog >= 30) {
-        document.getElementById('loader-name-inner').style.transition = 'transform 0.9s cubic-bezier(0.16,1,0.3,1)';
-        document.getElementById('loader-name-inner').style.transform = 'translateY(0%)';
-      }
-    }, 55);
-
-    // ==============================
-    // INTRO — DOUBLE DOOR OPEN
-    // ==============================
-    function intro() {
-      const tl = gsap.timeline({
-        onComplete: () => {
-          loaderEl.remove();
-          // Reveal hero after doors gone
-          document.querySelectorAll('.hero-title .line span').forEach((el, i) => {
-            gsap.to(el, { y: 0, duration: 1.2, delay: i * 0.13, ease: 'power4.out' });
-          });
-          gsap.to('#hero-ey', { opacity: 1, duration: 0.9, delay: 0.2 });
-          gsap.to('#hero-sub', { opacity: 1, duration: 0.8, delay: 0.4 });
-          gsap.to('#hero-cta', { opacity: 1, duration: 0.8, delay: 0.6 });
-          gsap.to('#hero-scroll', { opacity: 1, duration: 1, delay: 1.0 });
-          setTimeout(startScramble, 800);
-          initGlobe();
-        }
-      });
-
-      // 1. Name slides up into view
-      tl.to('#loader-name-inner', {
-        y: '0%', duration: 0.9, ease: 'power4.out'
-      }, 0);
-
-      // 2. Brief pause at 100% — then doors slide open
-      tl.to('.door-left', {
-        xPercent: -100, duration: 1.3, ease: 'power4.inOut'
-      }, 0.25);
-      tl.to('.door-right', {
-        xPercent: 100, duration: 1.3, ease: 'power4.inOut'
-      }, 0.25);
-
-      // 3. Center content fades out as doors leave
-      tl.to('#loader-center', {
-        opacity: 0, duration: 0.4, ease: 'power2.in'
-      }, 0.25);
-    }
-
-    // ==============================
-    // TEXT SCRAMBLE
-    // ==============================
-    const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#@%&';
-    function scramble(el, word, ms = 900) {
-      let i = 0, total = ms / 40;
-      const iv = setInterval(() => {
-        el.textContent = word.split('').map((c, j) => {
-          if (c === ' ') return ' ';
-          if (i / total > j / word.length) return c;
-          return CHARS[Math.floor(Math.random() * CHARS.length)];
-        }).join('');
-        i++;
-        if (i > total) { el.textContent = word; clearInterval(iv); }
-      }, 40);
-    }
-
-    function startScramble() {
-      const el = document.getElementById('scr-word');
-      const words = ['CREATIVE', 'FULLSTACK', 'KINSHASA', 'FRONTEND', 'DESIGNER', 'BUILDER', 'VISIONARY'];
-      let wi = 0;
-      setInterval(() => { wi = (wi + 1) % words.length; scramble(el, words[wi]); }, 2600);
-    }
-
-    // Also scramble contact word on hover
-    const cwEl = document.getElementById('contact-word');
-    cwEl.addEventListener('mouseenter', () => scramble(cwEl, "LET\u2019S TALK", 700));
-
-    // ==============================
-    // GLOBE — Three.js
-    // ==============================
-    function initGlobe() {
-      const canvas = document.getElementById('globe-canvas');
-      const W = canvas.offsetWidth, H = canvas.offsetHeight;
-      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      renderer.setSize(W, H);
-      renderer.setClearColor(0x000000, 0);
-
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(45, W / H, 0.1, 1000);
-      camera.position.z = 2.6;
-
-      // WIREFRAME GLOBE
-      const geo = new THREE.SphereGeometry(1, 32, 32);
-      const wireMat = new THREE.MeshBasicMaterial({ color: 0xa259ff, wireframe: true, transparent: true, opacity: 0.18 });
-      const globe = new THREE.Mesh(geo, wireMat);
-      scene.add(globe);
-
-      // OUTER GLOW SPHERE
-      const glowGeo = new THREE.SphereGeometry(1.06, 24, 24);
-      const glowMat = new THREE.MeshBasicMaterial({ color: 0xa259ff, wireframe: false, transparent: true, opacity: 0.04, side: THREE.BackSide });
-      const glow = new THREE.Mesh(glowGeo, glowMat);
-      scene.add(glow);
-
-      // DOTS ON SURFACE
-      const dotGeo = new THREE.BufferGeometry();
-      const dotCount = 400;
-      const positions = new Float32Array(dotCount * 3);
-      for (let i = 0; i < dotCount; i++) {
-        const phi = Math.acos(-1 + (2 * i) / dotCount);
-        const theta = Math.sqrt(dotCount * Math.PI) * phi;
-        positions[i * 3] = Math.sin(phi) * Math.cos(theta);
-        positions[i * 3 + 1] = Math.sin(phi) * Math.sin(theta);
-        positions[i * 3 + 2] = Math.cos(phi);
-      }
-      dotGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-      const dotMat = new THREE.PointsMaterial({ color: 0xa259ff, size: 0.028, transparent: true, opacity: 0.8 });
-      const dots = new THREE.Points(dotGeo, dotMat);
-      scene.add(dots);
-
-      // ARC LINES (random connections)
-      const arcGroup = new THREE.Group();
-      scene.add(arcGroup);
-      for (let k = 0; k < 18; k++) {
-        const i1 = Math.floor(Math.random() * dotCount) * 3;
-        const i2 = Math.floor(Math.random() * dotCount) * 3;
-        const p1 = new THREE.Vector3(positions[i1], positions[i1 + 1], positions[i1 + 2]);
-        const p2 = new THREE.Vector3(positions[i2], positions[i2 + 1], positions[i2 + 2]);
-        const mid = new THREE.Vector3().addVectors(p1, p2).multiplyScalar(0.5).normalize().multiplyScalar(1.3);
-        const curve = new THREE.QuadraticBezierCurve3(p1, mid, p2);
-        const pts = curve.getPoints(30);
-        const arcGeo = new THREE.BufferGeometry().setFromPoints(pts);
-        const arcMat = new THREE.LineBasicMaterial({ color: 0xa259ff, transparent: true, opacity: 0.25 });
-        arcGroup.add(new THREE.Line(arcGeo, arcMat));
-      }
-
-      // MOUSE INTERACTION
-      let targetRotX = 0, targetRotY = 0;
-      document.addEventListener('mousemove', e => {
-        targetRotY = (e.clientX / window.innerWidth - 0.5) * 0.8;
-        targetRotX = (e.clientY / window.innerHeight - 0.5) * 0.4;
-      });
-
-      let t = 0;
-      (function animate() {
-        requestAnimationFrame(animate);
-        t += 0.004;
-        globe.rotation.y += (targetRotY - globe.rotation.y) * 0.03 + 0.003;
-        globe.rotation.x += (targetRotX - globe.rotation.x) * 0.03;
-        dots.rotation.y = globe.rotation.y;
-        dots.rotation.x = globe.rotation.x;
-        arcGroup.rotation.y = globe.rotation.y;
-        arcGroup.rotation.x = globe.rotation.x;
-        // pulse opacity
-        dotMat.opacity = 0.5 + Math.sin(t * 2) * 0.25;
-        renderer.render(scene, camera);
-      })();
-
-      window.addEventListener('resize', () => {
-        const w = canvas.offsetWidth, h = canvas.offsetHeight;
-        renderer.setSize(w, h);
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-      });
-    }
-
-    // ==============================
-    // SCROLL REVEAL
-    // ==============================
-    const revObs = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revObs.unobserve(e.target); } });
-    }, { threshold: 0.07 });
-    document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el => revObs.observe(el));
-
-    // ==============================
-    // ACCORDION
-    // ==============================
-    document.querySelectorAll('.projet-row').forEach(row => {
-      row.addEventListener('click', () => {
-        const id = row.dataset.p;
-        const panel = document.getElementById('exp-' + id);
-        const wasOpen = panel.classList.contains('open');
-        document.querySelectorAll('.projet-expand').forEach(p => p.classList.remove('open'));
-        if (!wasOpen) panel.classList.add('open');
-      });
-    });
-
-    // ==============================
-    // STAT BOX MAGNETIC
-    // ==============================
-    document.querySelectorAll('.stat-box').forEach(el => {
-      el.addEventListener('mousemove', e => {
-        const r = el.getBoundingClientRect();
-        const x = (e.clientX - r.left - r.width / 2) * 0.14;
-        const y = (e.clientY - r.top - r.height / 2) * 0.14;
-        gsap.to(el, { x, y, duration: 0.4, ease: 'power2.out' });
-      });
-      el.addEventListener('mouseleave', () => { gsap.to(el, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1,0.5)' }); });
-    });
-
-    // ==============================
-    // PARALLAX ORBS / GLOBE on scroll
-    // ==============================
-    window.addEventListener('scroll', () => {
-      const sy = window.scrollY;
-      const globeWrap = document.getElementById('globe-wrap');
-      if (globeWrap) globeWrap.style.transform = `translateY(calc(-50% + ${sy * 0.25}px))`;
-    });
-
-    document.addEventListener('mousemove', e => {
-      const nx = e.clientX / window.innerWidth - 0.5;
-      const ny = e.clientY / window.innerHeight - 0.5;
-      gsap.to('#hero .hero-eyebrow', { x: nx * 12, duration: 1.5, ease: 'power2.out' });
-    });
-
-    // ==============================
-    // DEMO 1 — STAGGER DOTS GRID
-    // ==============================
-    (function () {
-      const box = document.getElementById('demo-stagger');
-      if (!box) return;
-      const COLS = 9, ROWS = 4;
-      const dots = [];
-      for (let r = 0; r < ROWS; r++) {
-        for (let c = 0; c < COLS; c++) {
-          const d = document.createElement('div');
-          d.className = 'demo-dot';
-          d.style.cssText = `left:${(c / (COLS - 1)) * 80 + 10}%;top:${(r / (ROWS - 1)) * 70 + 15}%;opacity:0;transform:scale(0)`;
-          box.appendChild(d);
-          dots.push(d);
-        }
-      }
-      function runStagger() {
-        dots.forEach((d, i) => {
-          setTimeout(() => {
-            d.style.transition = 'opacity .4s ease, transform .4s cubic-bezier(.23,1,.32,1)';
-            d.style.opacity = '1'; d.style.transform = 'scale(1)';
-          }, i * 40);
-        });
-        setTimeout(() => {
-          dots.forEach(d => { d.style.transition = 'opacity .3s, transform .3s'; d.style.opacity = '0'; d.style.transform = 'scale(0)'; });
-        }, dots.length * 40 + 800);
-        setTimeout(runStagger, dots.length * 40 + 1600);
-      }
-      setTimeout(runStagger, 600);
-    })();
-
-    // ==============================
-    // DEMO 2 — ORBITING RINGS
-    // ==============================
-    (function () {
-      const box = document.getElementById('demo-orbit');
-      if (!box) return;
-      const center = document.createElement('div');
-      center.style.cssText = 'position:absolute;width:14px;height:14px;border-radius:50%;background:var(--purple);box-shadow:0 0 16px var(--purple);top:50%;left:50%;transform:translate(-50%,-50%)';
-      box.appendChild(center);
-
-      const rings = [
-        { size: 70, speed: 4, dotColor: '#a259ff', dotSize: 8 },
-        { size: 110, speed: 7, dotColor: 'rgba(162,89,255,0.6)', dotSize: 6 },
-        { size: 155, speed: 11, dotColor: 'rgba(162,89,255,0.4)', dotSize: 5 },
-      ];
-      rings.forEach(({ size, speed, dotColor, dotSize }) => {
-        const ring = document.createElement('div');
-        ring.style.cssText = `position:absolute;width:${size}px;height:${size}px;border-radius:50%;border:1px solid rgba(162,89,255,0.2);top:50%;left:50%;transform:translate(-50%,-50%)`;
-        box.appendChild(ring);
-        const dot = document.createElement('div');
-        dot.style.cssText = `position:absolute;width:${dotSize}px;height:${dotSize}px;border-radius:50%;background:${dotColor};top:-${dotSize / 2}px;left:50%;transform:translateX(-50%)`;
-        ring.appendChild(dot);
-        let angle = Math.random() * 360;
-        (function spin() {
-          angle += 360 / (speed * 60);
-          ring.style.transform = `translate(-50%,-50%) rotate(${angle}deg)`;
-          dot.style.transform = `translateX(-50%) rotate(${-angle}deg)`;
-          requestAnimationFrame(spin);
-        })();
-      });
-    })();
-
-    // ==============================
-    // DEMO 3 — TYPEWRITER / SCRAMBLE
-    // ==============================
-    (function () {
-      const el = document.getElementById('tw-text');
-      const cur = document.getElementById('tw-cur');
-      if (!el || !cur) return;
-      const words = ['INTERFACE', 'ANIMATION', 'CREATIVITY', 'KINSHASA', 'FULLSTACK', 'IMMERSIVE'];
-      let wi = 0;
-      const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#@%&0123456789';
-      // cursor blink
-      setInterval(() => { cur.style.opacity = cur.style.opacity === '0' ? '1' : '0'; }, 530);
-      function doScramble(word) {
-        let i = 0, total = word.length * 3;
-        const iv = setInterval(() => {
-          el.textContent = word.split('').map((c, j) => {
-            if (i / total > j / word.length) return c;
-            return CHARS[Math.floor(Math.random() * CHARS.length)];
-          }).join('');
-          i++;
-          if (i > total) { el.textContent = word; clearInterval(iv); }
-        }, 40);
-      }
-      setInterval(() => { wi = (wi + 1) % words.length; doScramble(words[wi]); }, 2200);
-    })();
-
-    // ==============================
-    // DEMO 4 — WAVE BARS
-    // ==============================
-    (function () {
-      const box = document.getElementById('demo-wave');
-      if (!box) return;
-      const N = 28;
-      const bars = [];
-      for (let i = 0; i < N; i++) {
-        const b = document.createElement('div');
-        b.className = 'wave-bar';
-        b.style.left = `${(i / (N - 1)) * 84 + 8}%`;
-        b.style.height = '4px';
-        box.appendChild(b);
-        bars.push(b);
-      }
-      let t = 0;
-      (function animate() {
-        t += 0.06;
-        bars.forEach((b, i) => {
-          const h = 18 + Math.sin(t + i * 0.45) * 16 + Math.sin(t * 1.7 + i * 0.3) * 10;
-          const alpha = 0.4 + (h - 10) / 60;
-          b.style.height = h + 'px';
-          b.style.opacity = alpha;
-        });
-        requestAnimationFrame(animate);
-      })();
-    })();
-
-    // ==============================
-    // DEMO 5 — PARTICLE FIELD (canvas)
-    // ==============================
-    (function () {
-      const box = document.getElementById('demo-particles');
-      const cv = document.getElementById('pc');
-      if (!cv || !box) return;
-      const ctx = cv.getContext('2d');
-      let W, H;
-      function resize() {
-        W = cv.width = box.offsetWidth;
-        H = cv.height = box.offsetHeight;
-      }
-      resize();
-      const NUM = 55;
-      const pts = Array.from({ length: NUM }, () => ({
-        x: Math.random() * W, y: Math.random() * H,
-        vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5,
-        r: Math.random() * 2.5 + 1
-      }));
-      let mouse = { x: W / 2, y: H / 2 };
-      box.addEventListener('mousemove', e => {
-        const r = box.getBoundingClientRect();
-        mouse.x = e.clientX - r.left;
-        mouse.y = e.clientY - r.top;
-      });
-      (function draw() {
-        ctx.clearRect(0, 0, W, H);
-        pts.forEach(p => {
-          // repel from mouse
-          const dx = p.x - mouse.x, dy = p.y - mouse.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 80) { p.vx += (dx / dist) * 0.4; p.vy += (dy / dist) * 0.4; }
-          p.vx *= 0.97; p.vy *= 0.97;
-          p.x += p.vx; p.y += p.vy;
-          if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
-          if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(162,89,255,0.75)';
-          ctx.fill();
-        });
-        // draw connections
-        for (let i = 0; i < pts.length; i++) {
-          for (let j = i + 1; j < pts.length; j++) {
-            const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
-            const d = Math.sqrt(dx * dx + dy * dy);
-            if (d < 70) {
-              ctx.beginPath();
-              ctx.moveTo(pts[i].x, pts[i].y);
-              ctx.lineTo(pts[j].x, pts[j].y);
-              ctx.strokeStyle = `rgba(162,89,255,${(1 - d / 70) * 0.3})`;
-              ctx.lineWidth = 0.8;
-              ctx.stroke();
-            }
-          }
-        }
-        requestAnimationFrame(draw);
-      })();
-    })();
-
-    // ==============================
-    // DEMO 6 — SVG MOTION PATH
-    // ==============================
-    (function () {
-      const svg = document.getElementById('morph-svg');
-      const pathEl = document.getElementById('morph-path');
-      const dot = document.getElementById('morph-dot');
-      if (!pathEl || !dot) return;
-      const W = 200, H = 200;
-      let t = 0;
-      const shapes = [
-        // Lissajous curves
-        (t) => {
-          const pts = [];
-          for (let i = 0; i <= 120; i++) {
-            const a = (i / 120) * Math.PI * 2;
-            const x = W / 2 + 70 * Math.sin(3 * a + t * 0.4);
-            const y = H / 2 + 70 * Math.sin(2 * a);
-            pts.push(`${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`);
-          }
-          return pts.join(' ') + 'Z';
-        }
-      ];
-
-      let dotT = 0;
-      (function anim() {
-        t += 0.012;
-        dotT += 0.018;
-        const d = shapes[0](t);
-        pathEl.setAttribute('d', d);
-        // move dot along path
-        try {
-          const len = pathEl.getTotalLength();
-          const pos = pathEl.getPointAtLength(((dotT * 60) % len + len) % len);
-          dot.setAttribute('cx', pos.x);
-          dot.setAttribute('cy', pos.y);
-        } catch (e) { }
-        // pulse stroke opacity
-        pathEl.style.opacity = 0.5 + Math.sin(t * 3) * 0.3;
-        requestAnimationFrame(anim);
-      })();
-    })();
-  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="assets/js/projects.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
 </body>
 
 </html>
